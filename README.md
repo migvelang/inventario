@@ -1,0 +1,64 @@
+# 📦 Inventario · Beta
+
+App web (móvil) para **toma de inventario físico** a partir del archivo de stock del sistema.
+Es un único archivo `index.html` (sin instalación, sin servidor, funciona offline). Todos los
+datos se procesan **solo en el teléfono**.
+
+> Versión **beta**. Pensada para probar el flujo completo antes de una versión definitiva.
+
+## Probarla (GitHub Pages)
+
+En **Settings → Pages** de este repo: *Deploy from a branch* → Branch **`main`** → Folder **`/ (root)`** → **Save**.
+En ~1 minuto queda en:
+
+```
+https://migvelang.github.io/inventario/
+```
+
+Al servirse por **HTTPS**, la cámara funciona en el teléfono. Ábrela en el celular y guárdala en la
+pantalla de inicio para usarla como app.
+
+## Cómo se usa
+
+1. **Cargar** el archivo `.txt`/`.csv` que exporta el sistema (separado por `;`, con las columnas
+   `NUMBER`, `UPC`, `STOCK DISPONIBLE`, `CLASE`, `SUBCLASE`, etc.). En `ejemplo/` hay un archivo real de muestra.
+2. **Elegir el alcance**: todo el archivo, o solo una **clase** o **subclase** en particular.
+3. **Escanear / ingresar** códigos UPC/EAN o el SKU (`NUMBER`). Cada lectura suma al stock físico.
+4. Revisar **diferencias en línea** y los **códigos no encontrados**.
+
+## Qué hace
+
+| Requisito | Estado |
+|---|---|
+| Cargar `.txt` y exportarlo a `.csv` (Excel) | ✅ Carga el `.txt`; exporta base, diferencias y no-encontrados a CSV |
+| Ingresar UPC o SKU y sumarlos como stock físico | ✅ Campo de captura + cantidad |
+| Mostrar los últimos 3 productos tomados y lo que falta | ✅ Tarjetas con físico / disponible / faltante |
+| Alerta si hay excedente | ✅ Aviso rojo + sonido cuando físico > disponible |
+| Escanear EAN/UPC con la cámara | ✅ `BarcodeDetector` (Android/Chrome) |
+| Conectar un lector Bluetooth | ✅ Cualquier lector en modo **HID/teclado** escribe en el campo y suma |
+| SKU con 2 EAN/UPC → sumar al que tenga stock | ✅ El conteo se agrega por `NUMBER`; muestra el UPC con stock |
+| Código no reconocido → no sumar, alertar y revisar luego | ✅ Va a *Pendientes*; se confirma para pasar a *No encontrados* |
+| Revisar diferencias en línea | ✅ Pestaña Diferencias con filtros |
+| Elegir qué tomar (todo / clase / subclase) | ✅ Selectores de alcance |
+
+## Escaneo: cámara vs. Bluetooth
+
+- **Lector Bluetooth (recomendado, universal):** la mayoría funcionan como **teclado HID**: emparejas,
+  dejas el campo de código enfocado y el lector "escribe" el número y da Enter. Funciona en **cualquier
+  teléfono** (Android e iPhone) sin código extra.
+- **Cámara del teléfono:** usa la API nativa `BarcodeDetector`.
+  - ✅ **Android / Chrome:** funciona directo.
+  - ⚠️ **iPhone / Safari:** aún no soporta `BarcodeDetector`; ahí conviene el lector Bluetooth.
+
+## Modelo de datos (multi-EAN)
+
+Un mismo `NUMBER` (SKU) puede tener **varios UPC/EAN** (p. ej. el del fabricante y uno interno que
+empieza en `2000…`). El conteo se **agrega por `NUMBER`**: escanear cualquiera de sus códigos suma al
+mismo producto, asociándolo al UPC que tiene stock disponible. El disponible comparado es la **suma** de
+las variantes del SKU.
+
+## Persistencia
+
+El conteo, los pendientes y los no-encontrados se guardan automáticamente en el navegador
+(`localStorage`); puedes cerrar la página o quedarte sin señal sin perder el avance. El botón
+*Borrar conteo* reinicia todo.
