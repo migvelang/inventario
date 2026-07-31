@@ -63,9 +63,28 @@ UPC que tiene stock disponible (las demás quedan en 0), de modo que la suma por
 - **Lector Bluetooth (recomendado, universal):** la mayoría funcionan como **teclado HID**: emparejas,
   dejas el campo de código enfocado y el lector "escribe" el número y da Enter. Funciona en **cualquier
   teléfono** (Android e iPhone) sin código extra.
-- **Cámara del teléfono:** usa la API nativa `BarcodeDetector`.
-  - ✅ **Android / Chrome:** funciona directo.
-  - ⚠️ **iPhone / Safari:** aún no soporta `BarcodeDetector`; ahí conviene el lector Bluetooth.
+- **Cámara del teléfono (embebida, no pantalla completa):** el escáner se abre en un recuadro dentro de
+  la pestaña Escanear, para seguir viendo lo tomado y **deshacer** sin cerrarlo. Cada lectura **suena**.
+  - ✅ **Android / Chrome:** usa la API nativa `BarcodeDetector`.
+  - ✅ **iPhone / Safari:** usa la librería **ZXing** (cargada desde CDN la primera vez); requiere Safari
+    y aceptar el permiso de cámara.
+
+## Pegar lista de códigos
+
+Botón **📋 Pegar lista** en Escanear: pega muchos UPC/EAN o SKU (uno por línea o separados por espacio/
+coma) y, **tras confirmar**, suma **1 a cada código**. Muestra cuántos se reconocieron y cuántos no.
+
+## Compartir a otro dispositivo (Finalizar)
+
+localStorage es por navegador/dispositivo, así que un inventario **no aparece solo** en otro teléfono.
+Para pasarlo: **🏁 Finalizar inventario** y luego **🔗 compartir** (usa "Compartir" del teléfono —
+AirDrop, WhatsApp, correo— o descarga un archivo `.json`). En el otro dispositivo, **⬆ Importar** ese
+archivo y queda en su historial con las diferencias listas para revisar.
+
+## Filtros de diferencias
+
+La pestaña **Diferencias** combina los estados (Todos / Con diferencia / Faltantes / Excedentes / Sin
+contar) con filtros por **marca**, **clase** y **subclase**.
 
 ## Modelo de datos (multi-EAN)
 
