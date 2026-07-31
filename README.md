@@ -40,6 +40,23 @@ pantalla de inicio para usarla como app.
 | Código no reconocido → no sumar, alertar y revisar luego | ✅ Va a *Pendientes*; se confirma para pasar a *No encontrados* |
 | Revisar diferencias en línea | ✅ Pestaña Diferencias con filtros |
 | Elegir qué tomar (todo / clase / subclase) | ✅ Selectores de alcance |
+| Historial de inventarios (pausar uno, continuar otro) | ✅ Cada archivo abre un inventario con nombre; se guardan todos |
+| No perder el progreso al actualizar la página | ✅ Se restaura automáticamente el inventario activo |
+| CSV "de todo" con el formato original + `STOCK FISICO` | ✅ Mismas columnas, `;`, CRLF, ISO-8859-1 y columna STOCK FISICO por fila |
+
+## Historial de inventarios
+
+Cada archivo que cargas abre un **inventario con nombre** (por defecto, nombre del archivo + fecha).
+Todos quedan guardados en el dispositivo y aparecen en **Cargar → Historial de inventarios**, donde
+puedes **Continuar** cualquiera, exportar su CSV o borrarlo. Si **actualizas o cierras la página**, al
+volver se restaura solo el inventario activo con todo su avance (no hace falta volver a subir el archivo).
+
+## Exportación CSV (formato del sistema)
+
+El botón **Exportar CSV de todo** genera un archivo con **exactamente las mismas columnas** del archivo
+original, separado por `;`, con saltos CRLF y codificación ISO-8859-1, agregando al final la columna
+**`STOCK FISICO`** con el conteo por fila. En productos con dos UPC, el físico se asigna a la fila del
+UPC que tiene stock disponible (las demás quedan en 0), de modo que la suma por `NUMBER` cuadra.
 
 ## Escaneo: cámara vs. Bluetooth
 
